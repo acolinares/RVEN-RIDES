@@ -1,0 +1,266 @@
+/* ROOT COLORS & FONTS */
+:root {
+  --red: #a7110e;
+  --blue: #065397;
+  --black: #111111;
+  --white: #ffffff;
+  --muted: #6b6b6b;
+  --glass: rgba(255,255,255,0.06);
+  --transition: all 0.3s ease-in-out;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  margin: 0;
+  color: var(--black);
+  background: linear-gradient(180deg, #fff, #fafafa);
+}
+
+/* HEADER */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--black);
+  border-bottom: 4px solid var(--blue);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4rem;
+}
+
+/* FIXED LOGO SIZE */
+.header-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.brand-text {
+  display: flex;
+  font-weight: 700;
+}
+
+.brand-blue { color: var(--blue); }
+.brand-red { color: var(--red); }
+.brand-white { color: var(--white); }
+
+/* NAVIGATION */
+.main-nav {
+  display: flex;
+  gap: 10px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--white);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 500;
+  position: relative;
+  transition: var(--transition);
+}
+
+.main-nav a.active {
+  background: var(--blue);
+}
+
+.main-nav a:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 60%;
+  height: 2px;
+  background: var(--white);
+  transition: transform 0.3s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* PROFILE AREA */
+.profile-area { display: flex; align-items: center; position: relative; }
+.profile-pic {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--white);
+  cursor: pointer;
+  transition: 0.2s;
+}
+.profile-pic:hover { transform: scale(1.05); }
+
+.dropdown {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  background: var(--white);
+  border-radius: 10px;
+  padding: 15px;
+  min-width: 180px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  z-index: 100;
+}
+.dropdown.hidden { display: none; }
+
+/* HERO */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--white);
+  overflow: hidden;
+}
+
+.video-container {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+#bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  margin-top: 10px;
+}
+
+/* ABOUT */
+.about {
+  background: var(--red);
+  color: var(--white);
+  text-align: center;
+  padding: 60px 20px;
+}
+
+/* FIXED: logo now displays properly */
+.about-logo {
+  width: 90px;
+  height: auto;
+  display: block;
+  margin: 0 auto 20px;
+  object-fit: contain;
+}
+
+.about h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* FEATURES */
+.features {
+  background: var(--blue);
+  color: var(--white);
+  padding: 60px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.feature-card {
+  background: rgba(255,255,255,0.18);
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255,255,255,0.3);
+}
+
+/* CONTACT */
+.contact {
+  background: var(--black);
+  color: var(--white);
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.contact form {
+  max-width: 500px;
+  margin: auto;
+  text-align: left;
+}
+
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  margin: 10px 0;
+}
+
+.contact button {
+  background: var(--blue);
+  color: var(--white);
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact button:hover {
+  background: var(--red);
+  transform: scale(1.05);
+}
+
+/* FOOTER */
+footer {
+  background: var(--red);
+  color: var(--white);
+  padding: 18px;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 720px) {
+  .main-nav { display: none; }
+  .hero { height: 70vh; }
+  .hero h1 { font-size: 2.3rem; }
+}

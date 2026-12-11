@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rven Rides — Social Feed</title>
+  <link rel="icon" href="logo.jpg">
+  <link rel="stylesheet" href="rvenrides.css">
+</head>
+<body>
+<!-- HEADER -->
+<header class="site-header">
+  <div class="brand">
+    <img src="logo.jpg" alt="Rven Rides Logo" class="header-logo">
+    <span class="brand-text">
+      <span class="brand-blue">R</span>
+      <span class="brand-red">ven</span>
+      <span class="brand-white"> Rides</span>
+    </span>
+  </div>
+  <nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="routes.html">Routes</a>
+    <a href="recommendation.html">Recommendation</a>
+    <a href="social.html" class="active">Social</a>
+    <a href="tips.html">Tips</a>
+  </nav>
+  <div class="profile-area">
+    <img src="avatar.jpg" alt="Profile" class="profile-pic">
+  </div>
+</header>
+
+<!-- MAIN SOCIAL FEED -->
+<main class="social-page">
+
+  <!-- CREATE POST -->
+  <div class="new-post">
+    <h2 class="section-title">Create Post</h2>
+    <form>
+      <textarea placeholder="What's on your mind?" class="post-text"></textarea>
+      <input type="file" id="post-file" class="post-file" />
+      <img id="post-preview" class="post-image" alt="Post Preview" style="display:none;">
+      <button type="submit" class="btn-blue">Post</button>
+    </form>
+  </div>
+
+  <!-- FEED -->
+  <div class="feed">
+
+    <!-- Post Example -->
+    <div class="post">
+      <header>
+        <img src="tk.jpg" alt="avatar" class="post-avatar">
+        <div class="post-user">
+          <strong>Kaneshiro Takeda</strong>
+          <small>2h ago</small>
+        </div>
+      </header>
+      <img src="tkp.jpg" alt="post image" class="post-image">
+      <p class="post-caption">Loving the new ride 🚴‍♀️ #cycling #nightride</p>
+      <div class="post-actions">
+        <span>Like</span>
+        <span>Comment</span>
+        <span>Share</span>
+      </div>
+    </div>
+
+    <div class="post">
+      <header>
+        <img src="vh.jpg" alt="avatar" class="post-avatar">
+        <div class="post-user">
+          <strong>Vinny H.</strong>
+          <small>5h ago</small>
+        </div>
+      </header>
+      <img src="vhp.jpg" alt="post image" class="post-image">
+      <p class="post-caption">Purple #cyclinglife</p>
+      <div class="post-actions">
+        <span>Like</span>
+        <span>Comment</span>
+        <span>Share</span>
+      </div>
+    </div>
+
+    <div class="post">
+      <header>
+        <img src="dk.jpg" alt="avatar" class="post-avatar">
+        <div class="post-user">
+          <strong>AWeDomKang</strong>
+          <small>1d ago</small>
+        </div>
+      </header>
+      <img src="dkp.jpg" alt="post image" class="post-image">
+      <p class="post-caption">After Practice #eveningcycling</p>
+      <div class="post-actions">
+        <span>Like</span>
+        <span>Comment</span>
+        <span>Share</span>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>Rven Rides © 2025</p>
+  <div class="footer-links">
+    <a href="html">Privacy Policy</a> |
+    <a href="html">Terms</a> |
+    <a href="html">Conditions</a> |
+    <a href="html">About</a>
+  </div>
+</footer>
+
+<script>
+  const fileInput = document.getElementById('post-file');
+  const preview = document.getElementById('post-preview');
+
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if(file){
+      preview.src = URL.createObjectURL(file);
+      preview.style.display = 'block';
+    } else {
+      preview.src = '';
+      preview.style.display = 'none';
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tips — Rven Rides</title>
+  <link rel="icon" href="logo.jpg">
+  <link rel="stylesheet" href="rvenrides.css">
+</head>
+<body>
+<!-- HEADER -->
+  <header class="site-header">
+    <div class="brand">
+      <img src="logo.jpg" alt="Rven Rides Logo" class="header-logo">
+      <span class="brand-text">
+        <span class="brand-blue">R</span>
+        <span class="brand-red">ven</span>
+        <span class="brand-white"> Rides</span>
+      </span>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="routes.html">Routes</a>
+      <a href="recommendation.html">Recommendation</a>
+      <a href="social.html">Social</a>
+      <a href="tips.html" class="active">Tips</a>
+    </nav>
+    <div class="profile-area">
+      <img id="profilePicTop5" src="avatar.jpg" alt="profile" class="profile-pic" onclick="location.href='profile.html'">
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Safety & Maintenance Tips</h1>
+
+    <ul class="tips-list">
+      <li><strong>Helmet first:</strong> Always wear a properly fitting helmet.</li>
+      <li><strong>Check your tires:</strong> Inspect tire pressure and tread before rides.</li>
+      <li><strong>Bring tools:</strong> Multi-tool, spare tube, and pump.</li>
+      <li><strong>Be visible:</strong> Use lights and bright clothing in low light.</li>
+      <li><strong>Know your bike:</strong> Choose the right bike for your riding style.</li>
+    </ul>
+
+    <h3>Maintenance Quick Checklist</h3>
+    <ol>
+      <li>Clean & lubricate chain regularly</li>
+      <li>Check brake pads for wear</li>
+      <li>Inspect bolts and headset for tightness</li>
+    </ol>
+
+    <h2>🔧 Detailed Maintenance Guides</h2>
+
+<!-- Accordion Sections -->
+    <div class="accordion">▶ Chain Cleaning</div>
+    <div class="panel">
+      Proper chain maintenance ensures smooth shifting and longer component life.
+      Clean with degreaser, dry, then apply lube evenly.
+    </div>
+
+    <div class="accordion">▶ Brake Adjustment</div>
+    <div class="panel">
+      Check pad alignment, cable tension or hydraulic feel. Replace worn pads immediately.
+    </div>
+
+    <div class="accordion">▶ Tire Care</div>
+    <div class="panel">
+      Inspect for cracks, embedded objects, and maintain correct PSI for smoother rides.
+    </div>
+
+<!-- Pro Tips Section -->
+    <h2>🌟 Pro Tips</h2>
+    <div class="pro-tips-container">
+      <div class="pro-tip-card">
+        <img src="lube.jpg" alt="">
+        <div class="content"><strong>Wet vs Dry Lube:</strong> Use wet lube in rain, dry lube for dusty trails.</div>
+      </div>
+      <div class="pro-tip-card">
+        <img src="chain.jpg" alt="">
+        <div class="content"><strong>Check Chain Stretch:</strong> A worn chain ruins cassettes. Measure every 300 km.</div>
+      </div>
+      <div class="pro-tip-card">
+        <img src="tires.jpg" alt="">
+        <div class="content"><strong>Choose Tire Width:</strong> Wider tires = comfort & grip. Narrow = speed.</div>
+      </div>
+    </div>
+
+<!-- Community Tips -->
+    <h2>💬 Community Tips</h2>
+    <form id="communityForm">
+      <input type="text" id="tipInput" placeholder="Share a helpful tip..." required>
+      <button type="submit">Add Tip</button>
+    </form>
+
+    <div id="communityTips"></div>
+  </main>
+
+<!-- FOOTER -->
+  <footer>
+    <p>Rven Rides © 2025</p>
+    <div class="footer-links">
+      <a href="html">Privacy Policy</a> |
+      <a href="html">Terms</a> |
+      <a href="html">Conditions</a> |
+      <a href="html">About</a>
+    </div>
+  </footer>
+
+  <script>
+    /* Load profile picture */
+    const savedPic = localStorage.getItem('rven_profile_pic');
+    if (savedPic) document.getElementById('profilePicTop5').src = savedPic;
+
+    /* Accordion Logic */
+    const acc = document.querySelectorAll('.accordion');
+    acc.forEach(a => {
+      a.addEventListener('click', () => {
+        a.classList.toggle('active');
+        const panel = a.nextElementSibling;
+        panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+      });
+    });
+
+    /* Community Tips Logic */
+    const tipForm = document.getElementById('communityForm');
+    const tipList = document.getElementById('communityTips');
+
+    function renderCommunityTips() {
+      const tips = JSON.parse(localStorage.getItem('rven_community_tips') || '[]');
+      tipList.innerHTML = tips.map(t => `<div class="community-tip">💬 ${t}</div>`).join('') 
+        || "<p>No community tips yet — be the first!</p>";
+    }
+
+    tipForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const text = document.getElementById('tipInput').value.trim();
+      if (!text) return;
+      const tips = JSON.parse(localStorage.getItem('rven_community_tips') || '[]');
+      tips.unshift(text);
+      localStorage.setItem('rven_community_tips', JSON.stringify(tips));
+      tipForm.reset();
+      renderCommunityTips();
+    });
+
+    renderCommunityTips();
+  </script>
+</body>
+</html>

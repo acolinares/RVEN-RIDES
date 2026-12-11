@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Routes — Rven Rides</title>
+  <link rel="icon" href="logo.jpg">
+  <link rel="stylesheet" href="rvenrides.css">
+</head>
+<body>
+<!-- HEADER -->
+<header class="site-header">
+  <div class="brand">
+    <img src="logo.jpg" alt="Rven Rides Logo" class="header-logo">
+    <span class="brand-text">
+    <span class="brand-blue">R</span>
+    <span class="brand-red">ven</span>
+    <span class="brand-white"> Rides</span>
+    </span>
+  </div>
+
+<nav class="main-nav">
+    <a href="index.html">Home</a>
+    <a href="routes.html" class="active">Routes</a>
+    <a href="recommendation.html">Recommendation</a>
+    <a href="social.html">Social</a>
+    <a href="tips.html">Tips</a>
+</nav>
+
+<div class="profile-area">
+    <img id="profilePicTop2" src="avatar.jpg" alt="profile" class="profile-pic" onclick="location.href='profile.html'">
+</div>
+</header>
+
+<!-- MAIN -->
+<main class="route-container">
+    <h1 class="page-title">Routes</h1>
+    <p class="page-subtitle">Share or explore cycling routes from the community.</p>
+
+<!-- NEW ROUTE FORM -->
+<section class="new-route">
+    <h3 class="section-title">Share a Route</h3>
+    <form id="routeForm" class="route-form">
+      <input type="text" id="routeTitle" placeholder="Route title" required>
+      <textarea id="routeDesc" placeholder="Describe the route (distance, surface, difficulty)" required></textarea>
+      <input type="text" id="routePoster" placeholder="Your Name" required>
+      <input type="date" id="routeDate" required>
+      <button type="submit" class="btn-blue">Post Route</button>
+</form>
+</section>
+
+<!-- ROUTES LIST -->
+    <section id="routesList" class="routes-list"></section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>Rven Rides © 2025</p>
+   <div class="footer-links">
+      <a href="html">Privacy Policy</a> |
+      <a href="html">Terms</a> |
+      <a href="html">Conditions</a> |
+      <a href="html">About</a>
+    </div>
+</footer>
+
+<!-- ROUTE SCRIPT -->
+<script>
+  const form = document.getElementById('routeForm');
+  const routesList = document.getElementById('routesList');
+
+  const defaultRoutes = [
+{
+    title: "River Loop Trail",
+    desc: "A 12km route along the Cagayan River — mostly flat and beginner-friendly.",
+    postedBy: "Seven R.",
+    date: "2025-05-01"
+},
+  {
+    title: "Indahag Uphill",
+    desc: "Challenging uphill route with scenic views — around 8km with steep turns.",
+    postedBy: "Jay Jo",
+    date: "2025-02-15"
+},
+  {
+    title: "CDO-Laguindingan Ride",
+    desc: "Long distance - around 30km. Perfect when you're building your stamina.",
+    postedBy: "Blue River",
+    date: "2025-01-04"
+}
+    ];
+
+  function renderRoutes() {
+    const savedRoutes = JSON.parse(localStorage.getItem('rven_routes') || '[]');
+    const allRoutes = [...defaultRoutes, ...savedRoutes];
+    routesList.innerHTML = allRoutes.map(r => `
+      <article class="route-item">
+        <h4>${r.title}</h4>
+        <p>${r.desc}</p>
+        <small>Posted by: ${r.postedBy} | Date: ${r.date}</small>
+        </article>
+      `).join('');
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('routeTitle').value.trim();
+      const desc = document.getElementById('routeDesc').value.trim();
+      const postedBy = document.getElementById('routePoster').value.trim();
+      const date = document.getElementById('routeDate').value;
+      const routes = JSON.parse(localStorage.getItem('rven_routes') || '[]');
+      routes.unshift({ title, desc, postedBy, date });
+      localStorage.setItem('rven_routes', JSON.stringify(routes));
+      form.reset();
+      renderRoutes();
+    });
+
+    renderRoutes();
+</script>
+</body>
+</html>

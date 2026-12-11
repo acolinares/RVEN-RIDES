@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tutorials — Rven Rides</title>
+  <link rel="icon" href="logo.jpg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="brand">
+      <img src="logo.png" alt="Logo" class="header-logo">
+      <div class="brand-text"><span class="brand-blue">Rven</span> <span class="brand-red">Rides</span></div>
+    </div>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="routes.html">Routes</a>
+      <a href="recommendation.html">Recommendation</a>
+      <a href="social.html">Social</a>
+      <a href="tips.html">Tips</a>
+      <a href="tutorials.html" class="active">Tutorials</a>
+    </nav>
+    <div class="profile-area">
+      <img id="profilePicTop6" src="avatar.jpg" alt="profile" class="profile-pic" onclick="location.href='profile.html'">
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <h1 style="text-align:center; margin-top:20px;">Tutorials & How-tos</h1>
+
+    <!-- Featured Tutorials -->
+    <h2 class="section-title">⭐ Featured Tutorials</h2>
+    <div class="tutorial-cards">
+      <div class="tutorial-card">
+        <img src="https://i.imgur.com/fG9C0hw.jpeg" alt="Chain Maintenance">
+        <div class="content">
+          <strong>How to Clean & Lube Your Chain</strong>
+          <a href="https://www.youtube.com/watch?v=Vn29U-FpBpk" target="_blank">Watch Tutorial</a>
+        </div>
+      </div>
+      <div class="tutorial-card">
+        <img src="https://i.imgur.com/bz2bDY5.jpeg" alt="Disc Brakes">
+        <div class="content">
+          <strong>How to Adjust Disc Brakes</strong>
+          <a href="https://www.youtube.com/watch?v=1XrYQKpZ1nM" target="_blank">Watch Tutorial</a>
+        </div>
+      </div>
+      <div class="tutorial-card">
+        <img src="https://i.imgur.com/KoC2wdj.jpeg" alt="Riding Skills">
+        <div class="content">
+          <strong>Beginner Riding Skills</strong>
+          <a href="https://www.youtube.com/watch?v=Jm4hVvZKca0" target="_blank">Watch Tutorial</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accordion Categories -->
+    <h2 class="section-title">📘 Tutorial Categories</h2>
+
+    <div class="accordion">▶ Basic Bike Skills</div>
+    <div class="panel">
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=Jm4hVvZKca0" target="_blank">How to balance and ride smoother</a></li>
+        <li><a href="https://www.youtube.com/watch?v=2N8J4UTqHk8" target="_blank">Cornering basics</a></li>
+      </ul>
+    </div>
+
+    <div class="accordion">▶ Maintenance Tutorials</div>
+    <div class="panel">
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=Vn29U-FpBpk" target="_blank">How to clean your chain</a></li>
+        <li><a href="https://www.youtube.com/watch?v=1XrYQKpZ1nM" target="_blank">How to adjust disc brakes</a></li>
+        <li><a href="https://www.youtube.com/watch?v=eqR6nlZIb8Y" target="_blank">Fixing a flat tire</a></li>
+      </ul>
+    </div>
+
+    <div class="accordion">▶ Riding Faster & Smarter</div>
+    <div class="panel">
+      <ul>
+        <li><a href="https://www.youtube.com/watch?v=z3kF4xT-7xw" target="_blank">How to ride faster</a></li>
+        <li><a href="https://www.youtube.com/watch?v=TF3Rr5ChRBc" target="_blank">How to climb hills easier</a></li>
+      </ul>
+    </div>
+
+    <!-- Community Tutorials -->
+    <h2 class="section-title">💬 Community Tutorials</h2>
+    <form id="tutorialForm">
+      <input type="url" id="tutorialLink" placeholder="Paste a helpful tutorial link..." required>
+      <button type="submit" class="btn">Add Tutorial</button>
+    </form>
+
+    <div id="communityTutorials" style="margin-top:15px;"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Rven Rides © 2025</p>
+    <div class="footer-links">
+      <a href="main.html">Privacy Policy</a> |
+      <a href="routes.html">Terms</a> |
+      <a href="contact.html">Conditions</a> |
+      <a href="about.html">About</a>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // Profile Image Loader
+    const savedPic = localStorage.getItem('rven_profile_pic');
+    if (savedPic) document.getElementById('profilePicTop6').src = savedPic;
+
+    // Accordion Logic
+    document.querySelectorAll('.accordion').forEach(acc => {
+      acc.addEventListener('click', () => {
+        acc.classList.toggle('active');
+        const panel = acc.nextElementSibling;
+        panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+      });
+    });
+
+    // Community Tutorials Logic
+    const tutorialForm = document.getElementById('tutorialForm');
+    const tutorialList = document.getElementById('communityTutorials');
+
+    function renderTutorials() {
+      const list = JSON.parse(localStorage.getItem('rven_tutorials') || '[]');
+      tutorialList.innerHTML =
+        list.map(t => `<div class="community-tutorial">🔗 <a href="${t}" target="_blank">${t}</a></div>`).join('') ||
+        "<p>No community tutorials yet.</p>";
+    }
+
+    tutorialForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const link = document.getElementById('tutorialLink').value.trim();
+      if(!link) return;
+      const list = JSON.parse(localStorage.getItem('rven_tutorials') || '[]');
+      list.unshift(link);
+      localStorage.setItem('rven_tutorials', JSON.stringify(list));
+      tutorialForm.reset();
+      renderTutorials();
+    });
+
+    renderTutorials();
+  </script>
+
+</body>
+</html>
