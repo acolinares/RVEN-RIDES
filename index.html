@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Rven Rides — Pedal the Moment</title>
+  <link rel="icon" href="logo.jpg">
+  <link rel="stylesheet" href="rvenrides.css">
+</head>
+<body>
+<!-- HEADER -->
+  <header class="site-header">
+    <div class="brand">
+      <img src="logo.jpg" alt="Rven Rides Logo" class="header-logo">
+      <span class="brand-text">
+        <span class="brand-blue">R</span>
+        <span class="brand-red">ven</span>
+        <span class="brand-white"> Rides</span>
+      </span>
+    </div>
+
+<!-- NAVIGATION -->
+    <nav class="main-nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="routes.html">Routes</a>
+      <a href="recommendation.html">Recommendation</a>
+      <a href="social.html">Social</a>
+      <a href="tips.html">Tips</a>
+    </nav>
+
+<!-- PROFILE -->
+    <div class="profile-area">
+      <img id="profile" src="avatar.jpg" alt="profile" class="profile-pic">
+      <div class="dropdown hidden" id="authDropdown">
+        <h4>Welcome to Rven Rides</h4>
+        <button onclick="location.href='login.html'">Log In</button>
+        <button onclick="location.href='signup.html'">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+<!-- HERO SECTION -->
+  <main>
+    <section class="hero">
+      <div class="video-container">
+        <video autoplay muted loop id="bg-video">
+          <source src="bikingvid.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1>Rven Rides</h1>
+        <h2 class="subtitle">Pedal the Moment</h2>
+      </div>
+    </section>
+
+<!-- ABOUT SECTION -->
+    <section class="about">
+        <img src = "logo.jpg" alt = "Rven Rides Logo" class="about-logo">
+        <h2> What is Rven Rides?</h2>
+      <p>
+        Rven Rides is a cycling app built to make every ride safer, easier, and more memorable.  
+        Whether you're a beginner exploring your first routes or an experienced rider chasing new challenges,  
+        Rven Rides gives you the tools to ride with confidence.
+      </p>
+
+        <h2>Why it was created</h2>
+      <p>
+        Created by Angel Loise Colinares, a BSIT student at Liceo de Cagayan and a cyclist, Rven Rides aims to support 
+        all riders by providing safe routes, recommendations, and a community to grow with.
+      </p>
+    </section>
+
+<!-- FEATURES SECTION -->
+    <section class="features">
+      <div class="feature-card">
+        <h4>Share Routes</h4>
+        <p>Recommend scenic and safe paths to others.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Recommendations</h4>
+        <p>Get personalized gear and upgrade suggestions.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Social Feed</h4>
+        <p>Share photos, stories, and meet fellow cyclists.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Tips & Tutorials</h4>
+        <p>Learn safe and fun cycling techniques.</p>
+      </div>
+    </section>
+
+<!-- CONTACT SECTION -->
+    <section class="contact">
+      <h2>Contact Us</h2>
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <p>Phone: 0956 927 0971</p>
+      <p>Email: rvenrides@gmail.com</p>
+    </section>
+  </main>
+
+<!-- FOOTER -->
+  <footer>
+    <p>Rven Rides © 2025</p>
+    <div class="footer-links">
+      <a href="html">Privacy Policy</a> |
+      <a href="html">Terms</a> |
+      <a href="html">Conditions</a> |
+      <a href="html">About</a>
+    </div>
+  </footer>
+
+  <!-- DROPDOWN -->
+<script>
+  const profilePic = document.getElementById('profile'); // make sure this matches your <img> id
+  const dropdown = document.getElementById('authDropdown');
+
+  profilePic.onclick = () => dropdown.classList.toggle('hidden');
+
+  document.addEventListener('click', e => {
+    if (!profilePic.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.classList.add('hidden');
+    }
+  });
+</script>
+</body>
+</html>
